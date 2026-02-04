@@ -1,0 +1,305 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+  }
+  
+  /* Navbar */
+  nav {
+    background: linear-gradient(90deg, #0e5f57, #1ca085);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  
+  .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffda75;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+  
+  .logo span {
+    color: white;
+  }
+  
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  
+  .menu-toggle div {
+    width: 26px;
+    height: 3px;
+    background: white;
+    margin: 4px 0;
+  }
+  
+  .nav-right {
+    display: flex;
+    align-items: center;
+  }
+  
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+  }
+  
+  .nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+  
+  .nav-links li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .lang-toggle {
+    margin-left: 1.5rem;
+    background: #ffda75;
+    color: #0e5f57;
+    border: none;
+    padding: 0.45rem 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .lang-toggle:hover {
+    background-color: #ffe889;
+  }
+  
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .menu-toggle {
+      display: flex;
+    }
+  
+    .nav-right {
+      width: 100%;
+      flex-direction: column;
+      display: none;
+    }
+  
+    .nav-right.show {
+      display: flex;
+    }
+  
+    .nav-links {
+      flex-direction: column;
+      width: 100%;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  
+    .lang-toggle {
+      margin: 1rem auto 0 auto;
+    }
+  }
+  
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 5rem 1rem;
+    background-image: url('img/remi-clinton-E5egsk4eUQ0-unsplash.jpg'); /* ✅ Your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color:white;
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5); /* dark overlay */
+    z-index: 0;
+  }
+  
+  .hero h1,
+  .hero p {
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+  
+  .hero p {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #ffda75;
+  }
+
+  
+  .features, .how-it-works, .call-to-action {
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f2fff9, #e0f7ef);
+  }
+  
+  .features h2,
+  .how-it-works h2,
+  .call-to-action h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #0e5f57;
+    text-shadow: 1px 1px 0 #fff;
+  }
+  
+  /* Feature cards with 3D/glass effect */
+  .feature-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .feature {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .feature:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  }
+  
+  .feature h3 {
+    color: #1ca085;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+  
+  .feature p {
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  /* How It Works Steps */
+  .how-it-works {
+    background: linear-gradient(135deg, #e8f0fe, #f0f9ff);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  
+  .how-it-works h2 {
+    font-size: 2.4rem;
+    margin-bottom: 3rem;
+    color: #0b3d91;
+    text-shadow: 1px 1px 0 white;
+  }
+  
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .step {
+    background: #ffffffdd;
+    border-radius: 20px;
+    padding: 2rem;
+    width: 280px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .step:hover {
+    transform: translateY(-10px) scale(1.03);
+  }
+  
+  .step-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  
+  .step h3 {
+    font-size: 1.3rem;
+    color: #1ca085;
+    margin-bottom: 0.5rem;
+  }
+  
+  .step p {
+    font-size: 1.05rem;
+    color: #333;
+  }
+  
+  
+  /* Call to Action Section */
+  .call-to-action {
+    background: linear-gradient(135deg, #1ca085, #167c67);
+    color: white;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .call-to-action h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .call-to-action p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .call-to-action .cta-btn {
+    display: inline-block;
+    background: #ffda75;
+    color: #0e5f57;
+    padding: 0.75rem 1.8rem;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  
+  .call-to-action .cta-btn:hover {
+    background-color: #ffe688;
+    transform: scale(1.05);
+  }
+  
